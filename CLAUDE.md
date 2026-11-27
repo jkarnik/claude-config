@@ -14,18 +14,17 @@ When two rules conflict, the higher-numbered-tier rule yields to the lower one. 
 3. Skill Invocation Threshold
 4. Exploration Uses Direct Tools, Not Agents
 5. Check Facts Against Sources
-6. Explicit Resumption State Written to Disk
-7. Scratch Files on Disk, Not /tmp
-8. Hand Off Long Runs to a Fresh Session
-9. Parallel Planning and Execution
-10. Write Long Documents Incrementally
-11. Doc Review Before Asking User to Review
+6. Scratch Files on Disk, Not /tmp
+7. Hand Off Long Runs to a Fresh Session
+8. Parallel Planning and Execution
+9. Write Long Documents Incrementally
+10. Doc Review Before Asking User to Review
 
 **Tier 3 — Style & misc:**
 
-12. Response Style
-13. Writing for Human Readers
-14. Keeping CLAUDE.md Lean
+11. Response Style
+12. Writing for Human Readers
+13. Keeping CLAUDE.md Lean
 
 Skill Routing Notes, Tooling Notes and Personal Notes are reference guidance, not ranked rules.
 
@@ -79,28 +78,21 @@ Applies to research, PRDs, product notes, blog posts and any reply that states f
 
 ---
 
-## Explicit Resumption State Written to Disk
-
-When executing any multi-step plan:
-
-- **Write a progress file to disk** after each completed step (e.g. `PROGRESS.md` or `docs/superpowers/plans/<plan-name>.progress.md`).
-- Record: completed tasks (with commit SHAs), task in progress, and what's next.
-- Update on every task completion — not at the end of a batch.
-- When resuming, read the progress file first.
-
----
-
 ## Scratch Files on Disk, Not /tmp
 
 - Put every uncommitted file you or your subagents create (prompts, scripts, screenshots, logs, browser profiles, backups) in `~/.superpowers/scratch/<repo>/<project>/`, never `/tmp` or `$TMPDIR`. For work without a plan, name `<project>` after the task.
-- Record the folder's path at the top of the progress file, if there is one, and give it to every subagent.
+- Record the folder's path in superpowers' ledger, if the work has one, and give it to every subagent.
 - When the work ends (for a plan, as its last task), clean up: stop processes using the folder, commit anything worth keeping, then delete only that folder.
 
 ---
 
 ## Hand Off Long Runs to a Fresh Session
 
-If the design conversation is already long when a big run (parallel or not) is about to start, don't run it in that session. Write the run as `docs/superpowers/plans/<date>-<project>-kickoff.md` from `~/.claude/reference/kickoff-template.md`, and give the user one line to paste into a new session: `Read <path> and follow it.` The run ends with the handover message the template describes.
+In the main session, a hook adds a "Session context: <N>K tokens" line as the conversation grows. End every reply with the latest figure in bold, such as **Context: 212K tokens**, so the user can decide when to start fresh. Skip it until the first figure arrives.
+
+- When the user asks for a handoff during a subagent-driven run, superpowers' ledger already holds the state. Give them one line to paste into a new session: `Resume <plan path> with superpowers:subagent-driven-development.`
+- For other work, write where things stand, what to read and what's next to `docs/superpowers/handoffs/<date>-<topic>.md`, and give them `Read <path> and follow it.`
+- If the conversation is past about 150K tokens when a big run (parallel or not) is about to start, say so and offer to write the run as `docs/superpowers/plans/<date>-<project>-kickoff.md` from `~/.claude/reference/kickoff-template.md`, with the same one-line instruction. The user decides. A run started from a kickoff file ends with the handover message the template describes.
 
 ---
 

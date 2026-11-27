@@ -27,7 +27,7 @@ Copy everything below the line to `docs/superpowers/plans/<date>-<project>-kicko
 ## 2. Setup
 
 - **Scratch folder:** `~/.superpowers/scratch/<repo>/<project>/`, with worktrees in its `worktrees/` subfolder. Give the path to every subagent.
-- **Ledger:** `docs/superpowers/plans/<date>-<project>.progress.md`, with the scratch path on line 1. After every merge, record the task ID and SHA, and keep "in progress" and "next" current.
+- **Ledger:** superpowers' ledger for the plan being run (the master plan in a parallel run). Record the scratch path in it, and after every merge the task ID and SHA.
 - **Branch:** everything branches from `<base>` and merges back into it. <Anything uncommitted to leave alone.>
 - **Known failures:** <API errors seen before and what they mean; which model mechanical tasks fall back to>.
 
