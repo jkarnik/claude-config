@@ -40,7 +40,7 @@ You write it first and keep it short: at most ~150 lines, written in parts. It h
   - "run the acceptance checks and paste their output";
   - "commit in the worktree; don't merge or push";
   - "spawn no agents".
-- **One flat layer of subagents.** How many run at once follows the hardware check in CLAUDE.md's Task Decomposition. Mechanical tasks (scripts, widgets, renders, exact text replacements) run on sonnet. Plans, prose and reviews run on opus.
+- **One flat layer of subagents.** How many run at once follows the hardware check in CLAUDE.md's Task Decomposition. Mechanical tasks (scripts, widgets, renders, exact text replacements) run on sonnet. Plans and prose run on opus. A task's review follows superpowers' Model Selection rule, which scales the model to the size and risk of the change.
 
 ## Merging and the ledger
 
@@ -53,7 +53,7 @@ You write it first and keep it short: at most ~150 lines, written in parts. It h
 - Every agent's prompt, whether planner, builder or reviewer, says "write your files early and in small pieces", so a timeout loses little. A reviewer appends each finding to its findings file as soon as it has one.
 - Resume a dead agent once. If it dies again, dispatch a fresh one with a smaller brief.
 - If the errors point at the user's environment (network, proxy, login), tell the user and keep the other work going.
-- If one model keeps failing, mechanical tasks may move to another. Keep prose and reviews on opus.
+- If one model keeps failing, mechanical tasks may move to another. Keep plans and prose on opus.
 
 ## Reviews
 
