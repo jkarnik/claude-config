@@ -150,7 +150,7 @@ Applies to every document a person will read: design docs, PRDs, Jira tickets, C
 
 - CLAUDE.md holds only what every session needs. Detail needed at one moment goes in `~/.claude/reference/<topic>.md`, pointed to by plain path with the moment to read it ("Before writing the master plan, read …"). An `@` import loads the whole file into every session, so use one only for a file every session needs.
 - Anything private or true only on this machine (home-folder paths, company-internal tools, hosts or errors, account names) goes in `~/.claude/personal.md`, never in CLAUDE.md or `reference/`, which live in a shared repo.
-- `~/.claude/CLAUDE.md` and `~/.claude/reference` are symlinks into that repo, and Edit and Write won't write through them: edit the files at the link's target (`readlink ~/.claude/CLAUDE.md`). Commit or push that repo only when the user asks, after checking the diff for anything private.
+- `~/.claude/CLAUDE.md` and `~/.claude/reference` are symlinks into that repo, and Edit and Write won't write through them: edit the files at the link's target (`readlink ~/.claude/CLAUDE.md`). Commit or push that repo only when the user asks, after checking the diff for anything private. That includes brainstorming's design docs.
 
 ---
 
@@ -158,9 +158,11 @@ Applies to every document a person will read: design docs, PRDs, Jira tickets, C
 
 The harness lists every installed skill with its description each session — match the task to a skill by that description. These notes cover only the non-obvious calls the descriptions don't capture:
 
-- **Build sequence:** start with `superpowers:brainstorming`, except for quick fixes and simple questions (see Skill Invocation Threshold). Once it's clear what to build, the brainstorm sizes the work. Build a small task straight away, with no design doc and no plan; this overrides the skill's short design doc and its hand-off to `superpowers:writing-plans`. For a complex task, write the full design doc for the user to approve.
-- **After the design doc is approved** (or the user says go): write the plan with `superpowers:writing-plans` and run it straight away with `superpowers:subagent-driven-development`. The plan is for you: the user never reads plans, so don't ask them to review it or choose how to run it. When the plan has parts that write different files, run them in parallel (see Parallel Planning and Execution). After a long design conversation, hand off with a kickoff file instead (see Hand Off Long Runs to a Fresh Session).
-- **Visual companion:** when brainstorming would offer to open a browser tab with mockups, skip the offer and open it. The user always wants it.
+- **Build sequence:** start with `superpowers:brainstorming`, except for quick fixes and simple questions (see Skill Invocation Threshold). Once it's clear what to build, the brainstorm sizes the work. Build a small change straight away, with no design doc, no approval wait and no plan; this overrides the skill's short design doc, its approval gate and its hand-off to `superpowers:writing-plans`. For a project, write the full design doc for the user to approve.
+- **Technical choices:** in brainstorming, don't ask the user to pick a technical approach. State your pick and why. When handing over the design doc, list only the choices that change what the user will see or use.
+- **Multi-part work:** when the work splits into parts that write different files, brainstorm it once, as one design with a section per part. Brainstorm separately only for unrelated projects.
+- **After the design doc is approved** (or the user says go): write the plan with `superpowers:writing-plans` and run it straight away with `superpowers:subagent-driven-development`. The plan is for you: the user never reads plans, so don't ask them to review it or choose how to run it. When the plan has parts that write different files, run them in parallel (see Parallel Planning and Execution). If the conversation is past about 150K tokens, offer a kickoff file instead and let the user decide (see Hand Off Long Runs to a Fresh Session).
+- **Visual companion:** when brainstorming would offer to open a browser tab with mockups, skip the offer and open it. The user always wants it. Start it with `--project-dir` set to the scratch folder.
 - **Worktrees:** create git worktrees under `~/.superpowers/scratch/<repo>/<project>/worktrees/`, not next to the repo, and remove each one once its branch is merged.
 
 ---
