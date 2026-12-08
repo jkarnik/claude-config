@@ -52,7 +52,7 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --chrome: #F8F9FB;           /* docs infracatalogs.webp: left nav rail (rail; top bar unverified) */
+    --chrome: #F8FAFD;           /* light-theme capture of the home page, 2026-12-08: top bar and left nav */
     --surface: #FFFFFF;          /* docs infracatalogs.webp: table card */
     --page: #F3F4F4;             /* docs infracatalogs.webp: page background around the cards */
     --bottombar: #F8F9FB;        /* docs infracatalogs.webp: "Query your data" bar */
@@ -73,7 +73,7 @@
     --border: #E6E9EA;           /* docs new-relic-application-catalog.webp: table header bottom line */
     --rowline: #EBEEEE;          /* docs new-relic-application-catalog.webp: table row separator */
     --info-box: #F6FAFD;         /* docs all_entities_ask_ai.webp: info panel (converted from a monitor profile) */
-    --nav-selected: #0D74DF;     /* docs infracatalogs.webp: selected nav item "Catalogs" */
+    --nav-selected: #EDF3FC;     /* light-theme capture of the home page, 2026-12-08: selected nav item fill */
     --up: #F1780F;               /* docs 1_cloudflowlogs_overview.webp: orange "Change" triangle (lossy capture) */
     --down: #0876E2;             /* docs 1_cloudflowlogs_overview.webp: blue "Change" triangle (lossy capture) */
     --ok: #02865B;               /* docs SLM_exportTF.png: green billboard tile (converted from a monitor profile) */
@@ -83,7 +83,7 @@
     --hex-green: #00A66A;        /* docs new-relic-application-catalog.webp: green status hexagon */
     --header: #F3F4F4;           /* docs infracatalogs.webp: page header row (breadcrumb, title, tabs) */
     --chart-title: #293337;      /* docs light captures: chart titles are dark text, same value as --text */
-    --nav-selected-text: #FFFFFF; /* docs infracatalogs.webp: white text on the solid blue selected item */
+    --nav-selected-text: #086ED0; /* light-theme capture of the home page, 2026-12-08: selected nav item text */
     --timepicker-bg: #E0EDFE;    /* docs SLM_exportTF.png: time picker chip */
   }
 }
