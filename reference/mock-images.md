@@ -1,6 +1,6 @@
 # Making mock, dashboard and diagram images
 
-Publishing a page turns each of these PNGs into an image that follows the reader's Confluence theme, light or dark. That only works if the image is made the way below. Follow all five rules.
+This note covers the mock, dashboard and diagram images that go into documents. When a document is published, the PNG of each one becomes an image that follows the reader's Confluence theme, light or dark. That only works if the image is made the way below.
 
 ## 1. Start from an HTML page
 
@@ -11,10 +11,10 @@ The source page sets its own size, such as the width and height of its main fram
 ## 2. Take every color from the product's color file
 
 - Colors live in `~/.claude/reference/mock-colors/<product>.css`, for example `new-relic.css` for New Relic screens.
-- Copy the file next to the source page and link it with `<link rel="stylesheet" href="new-relic.css">`.
+- Copy the color file next to the source page. This is the page's copy of the color file. Link it with `<link rel="stylesheet" href="new-relic.css">`.
 - Use `var(--name)` for every color: backgrounds, text, borders, and the fill and stroke of SVG shapes (set in CSS, not typed into the shape). Type no color value into the page.
 - The file gives each color two values: the dark one as the default, and the light one inside `@media (prefers-color-scheme: light)`. Publishing relies on this.
-- If the color you need isn't in the file, add it there with both values, each read from a real screen in that theme. Never guess a light value from the dark one. Then copy the file next to the page again. If you can't get a value from a real screen, say so.
+- If the color you need isn't in the file, add it there with both values, each read from a real screen in that theme. Never guess a light value from the dark one. Then refresh the page's copy of the color file. If a light or dark value can't come from a real screen, tell the user and don't make up a value.
 
 ## 3. Take screenshots with `shoot`
 
@@ -22,7 +22,7 @@ The source page sets its own size, such as the width and height of its main fram
 python3 -I ~/.claude/skills/publish-to-confluence/scripts/confluence_rest.py shoot "<page.html>" "<out.png>" <width>x<height> [--scale <n>]
 ```
 
-It renders the page in the dark theme at that window size, scale 2 unless you pass `--scale`, and records the page's path and the size inside the PNG. The document references this PNG. Don't screenshot any other way, and don't edit, move or rename the page or its color copy afterward without shooting again: publishing renders the page again, and if it differs from the PNG, the PNG uploads as it is.
+It renders the page in the dark theme at that window size, scale 2 unless you pass `--scale`, and records the page's path and the size inside the PNG. The document references this PNG. Don't screenshot any other way. The recorded path is relative to the PNG's folder, so after shooting, don't edit, move or rename the page, the page's copy of the color file or the PNG without shooting again. Publishing renders the page again. If the render differs from the PNG, or the PNG no longer finds the page, the image publishes as a plain dark PNG and won't follow the reader's theme.
 
 ## 4. Check screenshots at 1x or as a crop
 
