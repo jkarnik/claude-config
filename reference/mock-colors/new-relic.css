@@ -1,0 +1,89 @@
+/*
+ * New Relic colors for mocks: every color in the dark theme (the default)
+ * and the light theme (inside @media (prefers-color-scheme: light)).
+ *
+ * Copy this file next to the mock's source page and link it with
+ * <link rel="stylesheet" href="new-relic.css">. Use var(--name) for every color.
+ *
+ * Dark values were sampled from New Relic dark-theme captures. Light values were
+ * read pixel by pixel from New Relic docs screenshots (docs = the static/images
+ * folder of the docs site); each light line names its source file and element.
+ *
+ * The last four variables (--header, --chart-title, --nav-selected-text,
+ * --timepicker-bg) exist because those elements change role in the light theme.
+ */
+:root {
+  color-scheme: dark;
+  --chrome: #181F20;           /* top bar + icon rail */
+  --surface: #111A1C;          /* cards, header row, entity sub-nav */
+  --page: #0D1212;             /* gaps between cards */
+  --bottombar: #1D2527;
+  --text: #F1F5F5;
+  --text-2: #D0D6D7;
+  --text-3: #AEB4B7;
+  --muted: #7B8389;
+  --link: #3A98F9;
+  --link-tp: #3498FF;
+  --accent: #0D74DF;
+  --control: #3A444A;
+  --control-on: #535E65;
+  --control-text: #E9ECEC;
+  --chip-blue: #063F7A;
+  --chip-blue-text: #BFDDFD;
+  --grid: #252F34;
+  --baseline: #3A444A;
+  --border: #2B363D;
+  --rowline: #222C30;
+  --info-box: #052A51;
+  --nav-selected: #132C43;
+  --up: #F07B0D;
+  --down: #0D74DF;
+  --ok: #05865B;
+  --bad: #DF2D24;
+  --warn: #FFD23D;
+  --hex-grey: #7C8288;
+  --hex-green: #00CE7D;
+  --header: #111A1C;           /* page header row; same value as --surface */
+  --chart-title: #3A98F9;      /* chart titles; same value as --link */
+  --nav-selected-text: #3A98F9; /* nothing colors it in dark today; same value as --link */
+  --timepicker-bg: transparent; /* the dark time picker has no fill */
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --chrome: #F8F9FB;           /* docs infracatalogs.webp: left nav rail (rail; top bar unverified) */
+    --surface: #FFFFFF;          /* docs infracatalogs.webp: table card */
+    --page: #F3F4F4;             /* docs infracatalogs.webp: page background around the cards */
+    --bottombar: #F8F9FB;        /* docs infracatalogs.webp: "Query your data" bar */
+    --text: #293337;             /* docs infracatalogs.webp: page title "Infrastructure" */
+    --text-2: #535E65;           /* docs infracatalogs.webp: nav label "Quick Find" */
+    --text-3: #6B757A;           /* docs infracatalogs.webp: search placeholder */
+    --muted: #9DA5A9;            /* docs infracatalogs.webp: unfavorited star outline */
+    --link: #0A6FD5;             /* docs infracatalogs.webp: breadcrumb link "Catalogs" */
+    --link-tp: #074382;          /* docs mobile_screenshot_full-active-users.webp: filter-chip text (converted from a monitor profile) */
+    --accent: #0D74DF;           /* docs new-relic-application-catalog.webp: "Add Data" button fill */
+    --control: #E6E9EA;          /* docs infracatalogs.webp: "All accounts" button fill */
+    --control-on: #FFFFFF;       /* docs all_entities_ask_ai.webp: selected "List" segment */
+    --control-text: #293337;     /* docs infracatalogs.webp: "All accounts" button text */
+    --chip-blue: #E0EDFE;        /* docs infracatalogs.webp: "Preview" chip fill */
+    --chip-blue-text: #074382;   /* docs mobile_screenshot_full-active-users.webp: filter-chip text "Version" */
+    --grid: #E7E9EA;             /* docs mobile_screenshot_full-active-users.webp: chart gridline */
+    --baseline: #E7E9EA;         /* docs mobile_screenshot_full-active-users.webp: chart x-axis line */
+    --border: #E6E9EA;           /* docs new-relic-application-catalog.webp: table header bottom line */
+    --rowline: #EBEEEE;          /* docs new-relic-application-catalog.webp: table row separator */
+    --info-box: #F6FAFD;         /* docs all_entities_ask_ai.webp: info panel (converted from a monitor profile) */
+    --nav-selected: #0D74DF;     /* docs infracatalogs.webp: selected nav item "Catalogs" */
+    --up: #F1780F;               /* docs 1_cloudflowlogs_overview.webp: orange "Change" triangle (lossy capture) */
+    --down: #0876E2;             /* docs 1_cloudflowlogs_overview.webp: blue "Change" triangle (lossy capture) */
+    --ok: #02865B;               /* docs SLM_exportTF.png: green billboard tile (converted from a monitor profile) */
+    --bad: #DF2D24;              /* docs SLM_exportTF.png: red "Critical Issue Activated" square (converted from a monitor profile) */
+    --warn: #FFD23D;             /* docs new-relic-application-catalog.webp: yellow status hexagon */
+    --hex-grey: #9DA5A9;         /* docs new-relic-application-catalog.webp: grey status hexagon */
+    --hex-green: #00A66A;        /* docs new-relic-application-catalog.webp: green status hexagon */
+    --header: #F3F4F4;           /* docs infracatalogs.webp: page header row (breadcrumb, title, tabs) */
+    --chart-title: #293337;      /* docs light captures: chart titles are dark text, same value as --text */
+    --nav-selected-text: #FFFFFF; /* docs infracatalogs.webp: white text on the solid blue selected item */
+    --timepicker-bg: #E0EDFE;    /* docs SLM_exportTF.png: time picker chip */
+  }
+}
