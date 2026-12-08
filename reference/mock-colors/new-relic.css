@@ -7,7 +7,9 @@
  *
  * Dark values were sampled from New Relic dark-theme captures. Light values were
  * read pixel by pixel from New Relic docs screenshots (docs = the static/images
- * folder of the docs site); each light line names its source file and element.
+ * folder of the docs site), except three (--chrome, --nav-selected,
+ * --nav-selected-text), which come from a light-theme capture of the home page
+ * on 2026-12-08. Each light line names its source file and element.
  *
  * The last four variables (--header, --chart-title, --nav-selected-text,
  * --timepicker-bg) exist because those elements change role in the light theme.
@@ -82,7 +84,7 @@
     --hex-grey: #9DA5A9;         /* docs new-relic-application-catalog.webp: grey status hexagon */
     --hex-green: #00A66A;        /* docs new-relic-application-catalog.webp: green status hexagon */
     --header: #F3F4F4;           /* docs infracatalogs.webp: page header row (breadcrumb, title, tabs) */
-    --chart-title: #293337;      /* docs light captures: chart titles are dark text, same value as --text */
+    --chart-title: #293337;      /* docs infracatalogs.webp: chart titles are dark text, same value as --text */
     --nav-selected-text: #086ED0; /* light-theme capture of the home page, 2026-12-08: selected nav item text */
     --timepicker-bg: #E0EDFE;    /* docs SLM_exportTF.png: time picker chip */
   }
