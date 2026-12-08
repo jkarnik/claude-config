@@ -13,6 +13,8 @@ They're written for a product manager who doesn't review code, so Claude makes t
 | `reference/kickoff-template.md` | A fill-in file for handing a big job to a fresh session |
 | `reference/writing-for-readers.md` | How to apply the writing rules, with examples |
 | `reference/pptx-rendering.md` | How to render PowerPoint slides to images |
+| `reference/mock-images.md` | How to make mock, dashboard and diagram images that follow the reader's light or dark theme when published |
+| `reference/mock-colors/` | Light and dark color files for mocks, one per product |
 | `Claude-desktop/CLAUDE-desktop.md` | The rules that suit the Claude desktop app's mail, Slack, docs and Jira work, to paste into its settings |
 | `Claude-desktop/desktop-hourly-brief.md` | A scheduled task for the desktop app: a full brief each morning, then hourly updates, with replies drafted but never sent |
 | `install.sh` | Links `CLAUDE.md` and `reference/` into `~/.claude` |
