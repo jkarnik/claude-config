@@ -170,6 +170,7 @@ The harness lists every installed skill with its description each session — ma
 ## Tooling Notes
 
 - **PPTX screenshots/snapshots:** before rendering slides to images, read `~/.claude/reference/pptx-rendering.md` (ONLYOFFICE Document Server in Docker).
+- **Mock, dashboard and diagram images:** before making one, read `~/.claude/reference/mock-images.md`.
 
 ---
 
