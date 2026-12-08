@@ -153,4 +153,5 @@ Keep only the numbers that carry the point, about three per section of prose, an
 ## Notes for this machine
 
 - **New Relic feature docs:** current NR product documentation lives at `/Users/jkarnik/Code/Documentation/docs-website`, the docs.newrelic.com source repo. When this conversation can read that folder, use it for any research involving NR features rather than memory or web search: content pages are `.mdx` files under `src/content/docs/`, so search there directly. Otherwise use docs.newrelic.com.
+- **New Relic Network agent (kTranslate):** the agent's code, New Relic's fork of Kentik's kTranslate, is the source of truth for how either works, rather than Kentik's repo or wiki. Read it at `/Users/jkarnik/Code/newrelic-network-agent` when this conversation can read that folder, otherwise at github.com/newrelic-forks/newrelic-network-agent. The devices and vendors it supports come from its SNMP profiles at github.com/newrelic-forks/snmp-profiles. When the code and the docs disagree, report both.
 - **API errors:** "HTTP 418 … IP has been blocked" means the VPN is off: tell the user and keep the other work going.
